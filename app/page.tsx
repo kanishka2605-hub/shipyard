@@ -1,11 +1,26 @@
-import React from 'react'
+import ProductCard from "./components/ProductCard";
+import { products } from "./data/product";
 
-function page() {
+export default function HomePage() {
   return (
-    <div>
-      <h1>Hello wrold</h1>
-    </div>
-  )
-}
+    <main className="container">
+      <header className="hero">
+        <h1 className="hero-title">ShipYard</h1>
+        <p className="hero-sub">Gear for people who build, run, and explore.</p>
+      </header>
 
-export default page
+      <section>
+        <div className="section-head">
+          <h2 className="section-title">All products</h2>
+          <span className="section-count">{products.length} items</span>
+        </div>
+
+        <div className="grid">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
